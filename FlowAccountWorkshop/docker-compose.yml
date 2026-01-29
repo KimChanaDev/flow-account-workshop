@@ -23,3 +23,17 @@ services:
           - ./Db/Migrations:/flyway/sql:ro  
         depends_on:  
           - postgres
+
+    flowaccountworkshop-backend:
+        container_name: 'flowaccountworkshop-backend'
+        build:
+            context: .
+            dockerfile: Dockerfile
+            args:  
+                APP_ENV: 'Development' 
+        links:
+            - postgres:pgsql_container
+        ports:
+            - '8080:8080'
+        depends_on:
+            - postgres
