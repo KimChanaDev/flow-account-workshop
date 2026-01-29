@@ -1,0 +1,25 @@
+services:  
+    postgres:  
+        container_name: 'postgres'  
+        image: 'postgres:17.4'  
+        ports:  
+            - '5432:5432'  
+        environment:  
+            - POSTGRES_USER=postgres  
+            - POSTGRES_PASSWORD=postgres  
+            - POSTGRES_DB=postgres  
+        healthcheck:  
+            test: ["CMD", "pg_isready", "-U", "postgres"]  
+            interval: 5s  
+            timeout: 5s  
+            retries: 5  
+
+    flyway:  
+        container_name: flyway-migrator  
+        image: flyway/flyway:11.7.1  
+        command: -configFiles=/flyway/conf/flyway.conf migrate  
+        volumes:  
+          - ./flyway.conf:/flyway/conf/flyway.conf:ro  
+          - ./Db/Migrations:/flyway/sql:ro  
+        depends_on:  
+          - postgres

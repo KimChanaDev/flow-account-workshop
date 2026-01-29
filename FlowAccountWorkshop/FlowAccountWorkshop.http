@@ -1,0 +1,6 @@
+@FlowAccountWorkshop_HostAddress = http://localhost:5014
+
+GET {{FlowAccountWorkshop_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
