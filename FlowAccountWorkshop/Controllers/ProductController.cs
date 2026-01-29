@@ -1,8 +1,10 @@
 ﻿using FlowAccountWorkshop.BusinessFlow.Product;
-using FlowAccountWorkshop.Models.Request;
-using Microsoft.AspNetCore.Mvc;
 using FlowAccountWorkshop.BusinessLogic.Validation;
+using FlowAccountWorkshop.Models.Request;
 using FlowAccountWorkshop.Models.Response;
+using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FlowAccountWorkshop.Controllers;
 
@@ -34,5 +36,19 @@ public class ProductController(ProductBusinessFlow productBusinessFlow) : Contro
     {
         List<ProductResponse> products = productBusinessFlow.GetAllProducts(category);
         return Ok(products);
+    }
+
+    [HttpPost("products/sell", Name = "SellProduct")]
+    public IActionResult SellProduct([FromBody] SellRequest req)
+    {
+        try
+        {
+            ProductResponse res = productBusinessFlow.SellProduct(req);
+            return Ok(res);
+        }
+        catch (ValidationException e)
+        {
+            return BadRequest(new { errors = new List<string> { e.Message } });
+        }
     }
 }

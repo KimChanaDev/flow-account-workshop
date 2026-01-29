@@ -1,5 +1,6 @@
 ﻿using FlowAccountWorkshop.Models.Entities;
 using FlowAccountWorkshop.Models.Request;
+using System.ComponentModel.DataAnnotations;
 
 namespace FlowAccountWorkshop.BusinessLogic.Validation;
 
@@ -16,7 +17,7 @@ public static class ProductValidation
             errors.Add("ชื่อสินค้าต้องไม่ว่าง");
         if (String.IsNullOrWhiteSpace(req.sku))
             errors.Add("รหัสสินค้าต้องไม่ว่าง");
-        if (!String.IsNullOrWhiteSpace(req.sku) && req.sku.Length <= SkuMinimum)
+        if (!String.IsNullOrWhiteSpace(req.sku) && req.sku.Length < SkuMinimum)
             errors.Add("รหัสสินค้าต้องมีอย่างน้อย 3 ตัวอักษร");
         if (req.price <= 0)
             errors.Add("ราคาต้องมากกว่า 0");
@@ -29,5 +30,15 @@ public static class ProductValidation
 
         if (errors.Count > 0)
             throw new CustomValidationException(errors);
+    }
+
+    public static void EnsureProductCanSell(ProductEntity? product, int quantity)
+    {
+        if (quantity <= 0)
+            throw new ValidationException("กรุณาระบุ quantity มากกว่า 0");
+        if (product == null)
+            throw new ValidationException("ไม่พบสินค้า");
+        if (product.Stock < quantity)
+            throw new ValidationException("จํานวนคงเหลือของสินค้าไม่เพียงพอ");
     }
 }

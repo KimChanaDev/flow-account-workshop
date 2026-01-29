@@ -2,7 +2,7 @@
 
 namespace FlowAccountWorkshop.Repositories;
 
-public interface IBaseRepository
+public interface IBaseRepository: ITransactionalRepository
 {
     public IEnumerable<T> GetByMasterContext<T>(
         Expression<Func<T, bool>>? filter = null,

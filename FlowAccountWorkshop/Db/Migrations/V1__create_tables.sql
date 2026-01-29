@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS postgres.healthcheck (
     id SERIAL PRIMARY KEY,
     description VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 
@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS postgres.categories (
     id INT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     is_deleted BOOLEAN DEFAULT FALSE NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS postgres.products (
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS postgres.products (
     stock INT DEFAULT 0 NOT NULL,
     category_id INT NOT NULL,
     is_deleted BOOLEAN DEFAULT FALSE NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT fk_category_id FOREIGN KEY (category_id) REFERENCES postgres.categories(id),
     CONSTRAINT check_sku_length CHECK (LENGTH(sku) >= 3),
