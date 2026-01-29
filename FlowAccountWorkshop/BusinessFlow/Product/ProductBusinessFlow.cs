@@ -49,4 +49,13 @@ public class ProductBusinessFlow(IBaseRepository baseRepository)
             return ProductResponse.CreateFromProductEntity(updatedProduct);
         });
     }
+
+    public List<ProductResponse> SearchProducts(string keyword)
+    {
+        string lowerKeyword = keyword.ToLower();
+        IEnumerable<ProductEntity> products = baseRepository.GetByMasterContext<ProductEntity>(
+            p => !p.IsDeleted && (p.Name.ToLower().Contains(lowerKeyword) || p.Sku.ToLower().Contains(lowerKeyword))
+            , includeProperties: nameof(ProductEntity.Category));
+        return products.Select(ProductResponse.CreateFromProductEntity).ToList();
+    }
 }

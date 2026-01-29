@@ -51,4 +51,14 @@ public class ProductController(ProductBusinessFlow productBusinessFlow) : Contro
             return BadRequest(new { errors = new List<string> { e.Message } });
         }
     }
+
+    [HttpGet("products/search", Name = "SearchProducts")]
+    public IActionResult SearchProducts([FromQuery] string keyword)
+    {
+        if (string.IsNullOrWhiteSpace(keyword))
+            return BadRequest(new { errors = new List<string> { "กรุณากรอก keyword" } });
+
+        List<ProductResponse> products = productBusinessFlow.SearchProducts(keyword);
+        return Ok(products);
+    }
 }
