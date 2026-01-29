@@ -1,5 +1,4 @@
 ﻿using FlowAccountWorkshop.BusinessFlow.Product;
-using FlowAccountWorkshop.Models.Entities;
 using FlowAccountWorkshop.Models.Request;
 using Microsoft.AspNetCore.Mvc;
 using FlowAccountWorkshop.BusinessLogic.Validation;
@@ -12,7 +11,7 @@ namespace FlowAccountWorkshop.Controllers;
 public class ProductController(ProductBusinessFlow productBusinessFlow) : ControllerBase
 {
     [HttpPost("products", Name = "CreateProduct")]
-    public IActionResult Index([FromBody] ProductRequest productRequest)
+    public IActionResult CreateProduct([FromBody] ProductRequest productRequest)
     {
         try
         {
@@ -25,7 +24,15 @@ public class ProductController(ProductBusinessFlow productBusinessFlow) : Contro
         }
         catch (Exception e)
         {
-            return StatusCode(500, new { errors = new List<string>{ "An unexpected error occurred." }, details = e.Message });
+            return StatusCode(500,
+                new { errors = new List<string> { "An unexpected error occurred." }, details = e.Message });
         }
+    }
+
+    [HttpGet("products", Name = "GetProduct")]
+    public IActionResult GetProduct([FromQuery] string? category)
+    {
+        List<ProductResponse> products = productBusinessFlow.GetAllProducts(category);
+        return Ok(products);
     }
 }
