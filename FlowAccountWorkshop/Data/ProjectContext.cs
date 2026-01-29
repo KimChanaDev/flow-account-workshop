@@ -7,4 +7,6 @@ public abstract class ProjectContext<TContext>(DbContextOptions<TContext> option
     where TContext : ProjectContext<TContext>
 {
     public DbSet<HealthCheckEntity> HealthCheckEntity { get; set; }
+    public DbSet<ProductEntity> ProductEntity { get; set; }
+    public DbSet<CategoryEntity> CategoryEntity { get; set; }
 }
