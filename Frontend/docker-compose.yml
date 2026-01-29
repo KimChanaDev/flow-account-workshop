@@ -1,0 +1,8 @@
+services:  
+    flowaccountworkshop-frontend:
+        container_name: 'flowaccountworkshop-frontend'
+        build:
+            context: .
+            dockerfile: Dockerfile
+        ports:
+            - '5173:4173'
