@@ -58,4 +58,29 @@ public class ProductBusinessFlow(IBaseRepository baseRepository)
             , includeProperties: nameof(ProductEntity.Category));
         return products.Select(ProductResponse.CreateFromProductEntity).ToList();
     }
+
+    public UpdatePriceResponse BulkPriceUpdate(UpdatePriceRequest[] req)
+    {
+        HashSet<int> allProductIds = req.Select(r => r.productId).ToHashSet();
+        List<ProductEntity> foundProducts = baseRepository.GetByMasterContext<ProductEntity>(p => allProductIds.Contains(p.Id) && !p.IsDeleted).ToList();
+        List<ProductEntity> toUpdate = foundProducts.Where(p =>
+        {
+            UpdatePriceRequest priceUpdate = req.First(r => r.productId == p.Id);
+            if (priceUpdate.newPrice < 0)
+            {
+                return false;
+            }
+            p.Price = priceUpdate.newPrice;
+            return true;
+        }).ToList();
+        baseRepository.UpdateAll(toUpdate);
+        List<int> successProductId = toUpdate.Select(p => p.Id).ToList();
+        return new UpdatePriceResponse()
+        {
+            failedCount = allProductIds.Count - toUpdate.Count,
+            successCount = toUpdate.Count,
+            failedProductIds = allProductIds.Except(successProductId).ToList(),
+            successProductIds = successProductId
+        };
+    }
 }

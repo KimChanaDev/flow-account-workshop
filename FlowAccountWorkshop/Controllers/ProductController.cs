@@ -4,7 +4,6 @@ using FlowAccountWorkshop.Models.Request;
 using FlowAccountWorkshop.Models.Response;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FlowAccountWorkshop.Controllers;
 
@@ -60,5 +59,12 @@ public class ProductController(ProductBusinessFlow productBusinessFlow) : Contro
 
         List<ProductResponse> products = productBusinessFlow.SearchProducts(keyword);
         return Ok(products);
+    }
+
+    [HttpPut("products/bulk-price-update", Name = "BulkPriceUpdate")]
+    public IActionResult BulkPriceUpdate([FromBody] UpdatePriceRequest[] req)
+    {
+        UpdatePriceResponse res = productBusinessFlow.BulkPriceUpdate(req);
+        return Ok(res);
     }
 }
